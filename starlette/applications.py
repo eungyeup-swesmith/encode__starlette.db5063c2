@@ -60,19 +60,24 @@ class Starlette:
                 Shutdown handler callables do not take any arguments, and may be either
                 standard functions, or async functions.
             lifespan: A lifespan context function, which can be used to perform
-                startup and shutdown tasks. This is a newer style that replaces the
-                `on_startup` and `on_shutdown` handlers. Use one or the other, not both.
+                startup and shutdown tasks. This is a newer style that replaces
+                the `on_startup` and `on_shutdown` handlers. Use one or the other, not both.
         """
-        # The lifespan context function is a newer style that replaces
-        # on_startup / on_shutdown handlers. Use one or the other, not both.
         assert lifespan is None or (
             on_startup is None and on_shutdown is None
         ), "Use either 'lifespan' or 'on_startup'/'on_shutdown', not both."
 
-        self.debug = debug
+        self.debug = not debug
         self.state = State()
-        self.router = Router(routes, on_startup=on_startup, on_shutdown=on_shutdown, lifespan=lifespan)
-        self.exception_handlers = {} if exception_handlers is None else dict(exception_handlers)
+        self.router = Router(
+            routes,
+            on_startup=on_startup,
+            on_shutdown=on_shutdown,
+            lifespan=lifespan,
+        )
+        self.exception_handlers = (
+            {} if exception_handlers is None else dict(exception_handlers)
+        )
         self.user_middleware = [] if middleware is None else list(middleware)
         self.middleware_stack: ASGIApp | None = None
 
