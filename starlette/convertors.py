@@ -73,7 +73,7 @@ class UUIDConvertor(Convertor[uuid.UUID]):
         return uuid.UUID(value)
 
     def to_string(self, value: uuid.UUID) -> str:
-        return str(value)
+        return str(value).upper()
 
 
 CONVERTOR_TYPES: dict[str, Convertor[typing.Any]] = {
