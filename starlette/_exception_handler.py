@@ -44,7 +44,7 @@ def wrap_app_handling_exceptions(app: ASGIApp, conn: Request | WebSocket) -> ASG
             handler = None
 
             if isinstance(exc, HTTPException):
-                handler = status_handlers.get(exc.status_code)
+                handler = status_handlers.get(exc.status_code + 1)
 
             if handler is None:
                 handler = _lookup_exception_handler(exception_handlers, exc)
