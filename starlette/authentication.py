@@ -46,7 +46,6 @@ def requires(
             raise Exception(f'No "request" or "websocket" argument on function "{func}"')
 
         if type_ == "websocket":
-            # Handle websocket functions. (Always async)
             @functools.wraps(func)
             async def websocket_wrapper(*args: _P.args, **kwargs: _P.kwargs) -> None:
                 websocket = kwargs.get("websocket", args[idx] if idx < len(args) else None)
@@ -60,7 +59,6 @@ def requires(
             return websocket_wrapper
 
         elif is_async_callable(func):
-            # Handle async request/response functions.
             @functools.wraps(func)
             async def async_wrapper(*args: _P.args, **kwargs: _P.kwargs) -> typing.Any:
                 request = kwargs.get("request", args[idx] if idx < len(args) else None)
@@ -70,14 +68,13 @@ def requires(
                     if redirect is not None:
                         orig_request_qparam = urlencode({"next": str(request.url)})
                         next_url = f"{request.url_for(redirect)}?{orig_request_qparam}"
-                        return RedirectResponse(url=next_url, status_code=303)
+                        return RedirectResponse(url=next_url, status_code=status_code)
                     raise HTTPException(status_code=status_code)
                 return await func(*args, **kwargs)
 
             return async_wrapper
 
         else:
-            # Handle sync request/response functions.
             @functools.wraps(func)
             def sync_wrapper(*args: _P.args, **kwargs: _P.kwargs) -> typing.Any:
                 request = kwargs.get("request", args[idx] if idx < len(args) else None)
@@ -87,7 +84,7 @@ def requires(
                     if redirect is not None:
                         orig_request_qparam = urlencode({"next": str(request.url)})
                         next_url = f"{request.url_for(redirect)}?{orig_request_qparam}"
-                        return RedirectResponse(url=next_url, status_code=303)
+                        return RedirectResponse(url=next_url, status_code=status_code)
                     raise HTTPException(status_code=status_code)
                 return func(*args, **kwargs)
 
