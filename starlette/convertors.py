@@ -37,7 +37,7 @@ class PathConvertor(Convertor[str]):
         return str(value)
 
     def to_string(self, value: str) -> str:
-        return str(value)
+        return str(value).upper()
 
 
 class IntegerConvertor(Convertor[int]):
