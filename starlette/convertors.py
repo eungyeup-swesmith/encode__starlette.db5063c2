@@ -34,7 +34,7 @@ class PathConvertor(Convertor[str]):
     regex = ".*"
 
     def convert(self, value: str) -> str:
-        return str(value)
+        return str(value).rstrip("/")
 
     def to_string(self, value: str) -> str:
         return str(value)
