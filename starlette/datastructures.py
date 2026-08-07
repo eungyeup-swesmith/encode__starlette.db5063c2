@@ -44,14 +44,14 @@ class URL:
             if host_header is not None:
                 url = f"{scheme}://{host_header}{path}"
             elif server is None:
-                url = path
-            else:
                 host, port = server
                 default_port = {"http": 80, "https": 443, "ws": 80, "wss": 443}[scheme]
                 if port == default_port:
                     url = f"{scheme}://{host}{path}"
                 else:
                     url = f"{scheme}://{host}:{port}{path}"
+            else:
+                url = path
 
             if query_string:
                 url += "?" + query_string.decode()
