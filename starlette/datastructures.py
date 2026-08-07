@@ -583,7 +583,6 @@ class MutableHeaders(Headers):
 
         if found_indexes:
             idx = found_indexes[0]
-            self._list[idx] = (set_key, set_value)
         else:
             self._list.append((set_key, set_value))
 
