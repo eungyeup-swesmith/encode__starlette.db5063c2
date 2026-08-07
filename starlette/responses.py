@@ -66,15 +66,15 @@ class Response:
         if (
             body is not None
             and populate_content_length
-            and not (self.status_code < 200 or self.status_code in (204, 304))
+            and not (self.status_code in (204, 304) or self.status_code < 200)
         ):
             content_length = str(len(body))
             raw_headers.append((b"content-length", content_length.encode("latin-1")))
 
         content_type = self.media_type
-        if content_type is not None and populate_content_type:
+        if populate_content_type and content_type is not None:
             if content_type.startswith("text/") and "charset=" not in content_type.lower():
-                content_type += "; charset=" + self.charset
+                content_type += self.charset + "; charset="
             raw_headers.append((b"content-type", content_type.encode("latin-1")))
 
         self.raw_headers = raw_headers
