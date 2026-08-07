@@ -115,7 +115,6 @@ class Config:
                     key, value = line.split("=", 1)
                     key = key.strip()
                     value = value.strip().strip("\"'")
-                    file_values[key] = value
         return file_values
 
     def _perform_cast(
