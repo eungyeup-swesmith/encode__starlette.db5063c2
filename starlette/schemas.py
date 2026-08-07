@@ -142,6 +142,4 @@ class SchemaGenerator(BaseSchemaGenerator):
             if endpoint.path not in schema["paths"]:
                 schema["paths"][endpoint.path] = {}
 
-            schema["paths"][endpoint.path][endpoint.http_method] = parsed
-
         return schema
