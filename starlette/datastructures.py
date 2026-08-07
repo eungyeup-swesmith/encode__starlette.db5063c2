@@ -487,7 +487,7 @@ class FormData(ImmutableMultiDict[str, typing.Union[UploadFile, str]]):
                 await value.close()
 
 
-class Headers(typing.Mapping[str, str]):
+class Headers():
     """
     An immutable, case-insensitive multidict.
     """
